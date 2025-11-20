@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dt8q2ycpb0gbm"]
+
+[ext_resource type="Script" path="res://mob.gd" id="1_mob"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mob"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mob"]
+albedo_color = Color(0.8, 0.3, 0.3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mob"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="Mob" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_mob")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Character" type="MeshInstance3D" parent="Pivot"]
+mesh = SubResource("BoxMesh_mob")
+surface_material_override/0 = SubResource("StandardMaterial3D_mob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_mob")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]
