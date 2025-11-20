@@ -55,37 +55,120 @@ Squash the Creeps es un juego 3D donde controlas un personaje que debe saltar y 
 
 ## 🛠️ Requisitos
 
-- **Godot Engine 4.x** o superior
+- **Godot Engine 4.3** o superior
 - Sistema operativo: Windows, macOS o Linux
+- **Git** para control de versiones
 
-## 📦 Instalación
+## 📦 Instalación Rápida
 
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/tu-usuario/squash-the-creeps.git
-   ```
+### Paso 1: Clonar el Repositorio
+```bash
+git clone https://github.com/tu-usuario/squash-the-creeps-godot.git
+cd squash-the-creeps-godot
+```
 
+### Paso 2: Abrir en Godot
+
+1. Descarga Godot 4.3+ desde https://godotengine.org/download
 2. Abre Godot Engine
+3. Click en **Import**
+4. Navega a la carpeta del proyecto
+5. Selecciona `project.godot`
+6. Click en **Import & Edit**
 
-3. Importa el proyecto:
-   - Click en "Import"
-   - Navega a la carpeta del proyecto
-   - Selecciona el archivo `project.godot`
+### Paso 3: Ejecutar
 
-4. Ejecuta el juego presionando F5
+Presiona **F5** o click en el botón ▶️ (Play)
 
-## 🎯 Controles
+📖 **Para instrucciones detalladas, consulta [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md)**
 
+## 📚 Documentación Adicional
+
+Este proyecto incluye documentación detallada:
+
+- 📘 **[INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md)**: Guía completa de instalación y configuración
+- 💻 **[DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md)**: Estructura del código y guía de desarrollo
+- � **[VISUAL_IMPROVEMENTS.md](VISUAL_IMPROVEMENTS.md)**: Cómo mejorar texturas, skybox y efectos visuales
+- 🐙 **[GITHUB_GUIDE.md](GITHUB_GUIDE.md)**: Instrucciones para subir y gestionar el proyecto en GitHub
+
+### Recursos para Assets
+
+- **Sonidos**: `assets/sounds/README.md` - Guía para descargar efectos de sonido
+- **Fuentes**: `assets/fonts/README.md` - Guía para agregar fuentes pixel art
+
+## 🎯 Mecánicas del Juego
+
+### Controles
 - **W/A/S/D o Flechas**: Mover al jugador
-- **Espacio**: Saltar
+- **Espacio**: Saltar (o doble salto con power-up)
 - **ESC**: Pausar el juego
+
+### Sistema de Puntuación
+- **Creep Normal**: 1 punto
+- **Creep Rojo**: 2 puntos
+- **Combo x3**: Si aplastas 3 creeps en menos de 2 segundos, el tercer creep vale x3
+
+### Sistema de Salud
+- Inicias con 3 corazones ❤️❤️❤️
+- Pierdes 1 corazón al ser golpeado
+- Game Over al perder todos los corazones
+
+### Power-Ups
+- **Doble Salto**: Esfera dorada que aparece cada 15 segundos
+  - Duración: 10 segundos
+  - Permite saltar dos veces en el aire
+
+### Enemigos
+- **Creep Normal**: Velocidad estándar, 1 punto
+- **Creep Rojo**: Velocidad x2, 2 puntos (20% de probabilidad de aparecer)
 
 ## 📚 Recursos Utilizados
 
-- Tutorial oficial de Godot: [Your first 3D game](https://docs.godotengine.org/en/stable/getting_started/first_3d_game/index.html)
-- Assets oficiales del tutorial
-- Documentación de Godot 4.x
-- Godot Asset Library para assets adicionales
+- **Tutorial oficial de Godot**: [Your first 3D game](https://docs.godotengine.org/en/stable/getting_started/first_3d_game/index.html)
+- **Documentación de Godot 4.x**: https://docs.godotengine.org/
+- **Godot Asset Library**: https://godotengine.org/asset-library/asset
+
+### Fuentes Recomendadas para Assets Adicionales
+
+- **Texturas**: [Poly Haven](https://polyhaven.com/)
+- **Sonidos**: [Freesound](https://freesound.org/), [OpenGameArt](https://opengameart.org/)
+- **Fuentes**: [Google Fonts](https://fonts.google.com/) (Press Start 2P recomendada)
+- **Modelos 3D**: [OpenGameArt](https://opengameart.org/), [itch.io](https://itch.io/game-assets)
+
+## 🔧 Estructura del Proyecto
+
+```
+Actividad (Godot)/
+├── assets/              # Assets del juego
+│   ├── fonts/          # Fuentes personalizadas
+│   ├── sounds/         # Efectos de sonido
+│   └── textures/       # Texturas e imágenes
+├── main.tscn/gd        # Escena y script principal
+├── player.tscn/gd      # Escena y script del jugador
+├── mob.tscn/gd         # Escena y script de enemigos
+├── powerup.tscn/gd     # Escena y script de power-ups
+├── pause_menu.gd       # Script del menú de pausa
+├── project.godot       # Configuración del proyecto
+└── *.md                # Documentación
+```
+
+## 🚀 Características Técnicas
+
+### Physics Layers
+- **Layer 1**: Jugador
+- **Layer 2**: Enemigos
+- **Layer 3**: Mundo (suelo, paredes)
+- **Layer 4**: Power-ups
+
+### Señales (Signals)
+- `Player.hit`: Emitida cuando el jugador recibe daño
+- `Player.powerup_collected`: Emitida al recoger power-up
+- `Mob.squashed`: Emitida cuando el mob es aplastado
+
+### Input Actions
+- `move_left`, `move_right`, `move_forward`, `move_back`: Movimiento
+- `jump`: Saltar
+- `pause`: Pausar juego
 
 ## 🎓 Aprendizajes
 
